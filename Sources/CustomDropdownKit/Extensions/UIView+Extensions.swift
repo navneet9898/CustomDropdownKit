@@ -13,18 +13,18 @@ import UIKit
 public extension UIView {
     
     private struct AssociatedKeys {
-        static var dropdown = "customDropdownKit_dropdown"
+        static let dropdown = "customDropdownKit_dropdown"
     }
     
     /// Associated dropdown instance for this view
     var associatedDropdown: Dropdown? {
         get {
-            objc_getAssociatedObject(self, &AssociatedKeys.dropdown) as? Dropdown
+            objc_getAssociatedObject(self, AssociatedKeys.dropdown) as? Dropdown
         }
         set {
             objc_setAssociatedObject(
                 self,
-                &AssociatedKeys.dropdown,
+                AssociatedKeys.dropdown,
                 newValue,
                 .OBJC_ASSOCIATION_RETAIN_NONATOMIC
             )
